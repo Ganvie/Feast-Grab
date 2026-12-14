@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 390 740">
+  <defs>
+    <path id="petal" d="M0 0C-11-6-7-22 0-16C7-22 11-6 0 0Z"/>
+    <g id="flower" stroke="#f7a4b7" stroke-width="1">
+      <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(72)"/>
+      <use xlink:href="#petal" transform="rotate(144)"/><use xlink:href="#petal" transform="rotate(216)"/>
+      <use xlink:href="#petal" transform="rotate(288)"/>
+      <circle r="4" fill="#ed7695"/><circle r="2" fill="#ffd772"/>
+    </g>
+    <g id="branch" fill="#fff6f3">
+      <path fill="none" stroke="#af6364" stroke-width="3" d="M-8 80Q17 40 71 24L100 5M22 49L24 18M60 28L90 36"/>
+      <path fill="#97ae6a" d="M40 39Q44 12 54 10Q60 30 40 39M8 60Q14 78 39 66Q29 56 8 60"/>
+      <use xlink:href="#flower" x="25" y="23"/>
+      <use xlink:href="#flower" transform="translate(16 51) scale(1.25)" fill="#ffacc1"/>
+      <use xlink:href="#flower" transform="translate(60 30) rotate(20) scale(.8)"/>
+      <use xlink:href="#flower" transform="translate(88 36) scale(.55)" fill="#ffb3cb"/>
+      <use xlink:href="#flower" transform="translate(98 6) scale(.8)" fill="#ffc8da"/>
+    </g>
+  </defs>
+  <g opacity=".78">
+    <use xlink:href="#branch" y="140"/><use xlink:href="#branch" transform="translate(395 256) scale(-.91 .91)"/>
+    <use xlink:href="#branch" transform="translate(-5 564) rotate(-14)"/>
+    <use xlink:href="#branch" transform="translate(396 654) scale(-.73 .73)"/>
+    <g fill="#ff9fbb">
+      <use xlink:href="#petal" transform="translate(145 104) rotate(70) scale(.64)"/>
+      <use xlink:href="#petal" transform="translate(349 185) rotate(42)"/>
+      <use xlink:href="#petal" transform="translate(59 284) rotate(-54)"/>
+      <use xlink:href="#petal" transform="translate(17 376) rotate(46) scale(.68)"/>
+      <use xlink:href="#petal" transform="translate(326 427) rotate(45)"/>
+      <use xlink:href="#petal" transform="translate(365 557) rotate(-33)"/>
+      <use xlink:href="#petal" transform="translate(167 576) rotate(70) scale(.7)"/>
+      <use xlink:href="#petal" transform="translate(42 704) rotate(22)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 570" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="glow" x2="0" y2="1">
+      <stop stop-color="#22d3ee"/><stop offset=".58" stop-color="#a855f7"/><stop offset="1" stop-color="#ff3e8f"/>
+    </linearGradient>
+    <pattern id="windows" width="13" height="18" patternUnits="userSpaceOnUse">
+      <rect width="13" height="18" fill="#110e35"/>
+      <rect x="3" width="5" height="8" fill="#6549bb"/>
+    </pattern>
+  </defs>
+  <circle cx="195" cy="166" r="154" fill="none" stroke="url(#glow)" stroke-width="2"/>
+  <circle cx="195" cy="166" r="163" fill="none" stroke="url(#glow)" stroke-width="5" stroke-dasharray="2 13"/>
+  <path fill="url(#windows)" stroke="#824de3" stroke-width="2" d="M-3 132H18V199H37V166H70V250H318V186H355V126H379V159H394V315H-3Z"/>
+  <path fill="#100d31" stroke="#f43f5e" stroke-width="2" d="M-4 217H22V253H60V286H330V249H365V206H395V336H-4Z"/>
+  <path stroke="#22d3ee" stroke-width="3" d="M3 145H14M3 154H14M3 163H14M366 120V89M373 218V261M11 231V276"/>
+  <g stroke="#a855f7" fill="none" opacity=".46">
+    <path d="M0 346H390M0 361H390M0 385H390M0 418H390M0 460H390M0 516H390"/>
+    <path d="M0 410L136 336L0 481M50 570L165 336M195 336V570M340 570L225 336M390 410L254 336L390 481"/>
+  </g>
+</svg>

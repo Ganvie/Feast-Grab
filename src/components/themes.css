@@ -1,0 +1,277 @@
+/* A picker card is also a theme scope. Keep the palette independent of the active screen. */
+:root,
+[data-theme="cozy"] {
+  color-scheme: light;
+  --paper: #fff0cb;
+  --texture: radial-gradient(#ea9b3e26 1.6px, transparent 1.6px) 0 0 / 17px 17px;
+  --frame: radial-gradient(ellipse farthest-corner at top, #874934, #381c21);
+  --wash: radial-gradient(
+    circle at 50% 43%,
+    #fffade 5%,
+    #ffcd5833 58%,
+    #ffbc53a3
+  );
+  --table: linear-gradient(#fff7dd, #ffde9338 40%, #ffc76c93);
+  --stripe: #e43c21;
+  --trim: #fff1c5;
+  --awning-shadow: drop-shadow(0 4px #973916) drop-shadow(0 5px 4px #ca501940);
+  --title: #d6361a;
+  --stroke: #fffdee;
+  --title-shadow: drop-shadow(0 0.075em #712817) drop-shadow(0 0.06em #f3aa36);
+  --accent: #ff9813;
+  --sign: #812f1d;
+  --on-sign: #ffe397;
+  --ink: #602a1a;
+  --muted: #824022;
+  --line: #863d21;
+  --depth: #8c421f;
+  --glint: #fff;
+  --button: #fff6d9;
+  --panel: #fff4d5;
+  --surface: #fffbec;
+  --scrim: #39141bb5;
+  --action: linear-gradient(#fa7633, #cf3413 65%);
+  --action-top: #ffb855;
+  --action-base: #ae2e16;
+  --action-edge: #843219;
+  --on-action: white;
+  --action-shadow: 0 2px #95270f;
+  --badge: #c73617;
+  --on-badge: white;
+  --switch: #288256;
+  --off: #ab8266;
+  --star: #ffc329;
+  --empty-star: #e1c39f;
+  --inactive: #f4e1bd;
+  --inactive-ink: #755338;
+  --chapter: #ffd77b;
+  --second: #ffac80;
+  --third: #edb690;
+  --fourth: #b9dbbc;
+  --fifth: #bcd8ea;
+  --track: #eab66d;
+  --progress: linear-gradient(#a2e660, #43934e);
+  --stage: #b2613030;
+  --rack:
+    repeating-linear-gradient(1deg, #9b482322 0 2px, transparent 3px 7px),
+    #a55529;
+  --rack-edge: #71371c;
+  --rack-light: #d78b3e;
+  --slot: #fff1c0;
+  --slot-shadow: inset 0 3px 1px #c48a53;
+  --pop: #cd5220;
+  --magnet: #c82e53;
+  --shuffle: #187a61;
+  --undo: #3175ae;
+  --warn: #bd2b18;
+}
+
+[data-theme="sakura"] {
+  color-scheme: light;
+  --paper: #fff4ee;
+  --texture:
+    url("./sakura.svg") center top / 100% auto repeat-y,
+    repeating-linear-gradient(113deg, #9b664407 0 1px, transparent 1px 4px),
+    linear-gradient(150deg, #ffd2dd, #fff9ea 52%, #ffd6e4);
+  --frame: radial-gradient(ellipse at top, #ffddde, #b3687e 70%, #774456);
+  --wash: radial-gradient(ellipse, #fffefa80, transparent 72%);
+  --table: linear-gradient(#fff6f4c9, #ffebea42, #ffe2edd1);
+  --stripe: #f68fab;
+  --trim: #b3d596;
+  --awning-shadow: drop-shadow(0 3px #884e48) drop-shadow(0 6px 3px #b7537240);
+  --title: #c43666;
+  --stroke: #fffdf2;
+  --title-shadow: drop-shadow(0 0.06em #834238) drop-shadow(0 0.055em #ffa9bd);
+  --accent: #689044;
+  --sign: #486c37;
+  --on-sign: #ffffe8;
+  --ink: #593126;
+  --muted: #843e54;
+  --line: #824937;
+  --depth: #884640;
+  --glint: #fff;
+  --button: #fff9f5;
+  --panel: linear-gradient(#fffdf4, #ffe0e9);
+  --surface: #fffaf7;
+  --scrim: #56213d99;
+  --action: linear-gradient(#679d54, #3d713f 70%);
+  --action-top: #bfe289;
+  --action-base: #295a32;
+  --action-edge: #58382a;
+  --on-action: white;
+  --action-shadow: 0 2px #28512e;
+  --badge: #b62d5e;
+  --on-badge: white;
+  --switch: #508240;
+  --off: #b8858c;
+  --star: #ffad2d;
+  --empty-star: #e6c8ce;
+  --inactive: #f0d9d9;
+  --inactive-ink: #774654;
+  --chapter: #ffc5d5;
+  --second: #d9eac6;
+  --third: #ffdaca;
+  --fourth: #e8d5ed;
+  --fifth: #ffcfdd;
+  --track: #edb4c6;
+  --progress: linear-gradient(#a9d876, #437342);
+  --stage: #f5c1ce;
+  --rack: linear-gradient(#f78faa, #ce6684);
+  --rack-edge: #884640;
+  --rack-light: #ffd9e2;
+  --slot: linear-gradient(#fffdf9, #ffedf0);
+  --slot-shadow: inset 0 3px #d99c9b;
+  --pop: #ae4d35;
+  --magnet: #c02661;
+  --shuffle: #51783c;
+  --undo: #814992;
+  --warn: #b9264e;
+  --rim: #854339;
+  --rim-shine: #ffb8c9;
+  --spark: #f68fab;
+  --plaque: #a72c5b;
+  --plaque-edge: #742842;
+  --plaque-ink: #fffbec;
+}
+
+[data-theme="cyber"] {
+  color-scheme: dark;
+  --paper: #100d2c;
+  --texture:
+    radial-gradient(#75e7fe44 1px, transparent 1.5px) 0 0 / 24px 24px,
+    linear-gradient(90deg, #a855f71a 1px, transparent 1px) center / 24px 24px,
+    linear-gradient(#a855f71a 1px, transparent 1px) center / 24px 24px,
+    radial-gradient(ellipse at 50% 45%, #381968, #151032 60%, #08081f);
+  --frame: radial-gradient(ellipse at center, #442384, #100e2e 57%, #050716);
+  --wash: url("./night.svg") center bottom / 100% 69% no-repeat;
+  --table: linear-gradient(#0e0f2b, #42196822, #0d092b9e);
+  --stripe: #22d3ee;
+  --trim: #f43f5e;
+  --awning-shadow: drop-shadow(0 3px #50258c) drop-shadow(0 0 8px #a855f7);
+  --title: #f7feff;
+  --stroke: #1b103b;
+  --title-shadow: drop-shadow(2px -2px #22d3ee) drop-shadow(-3px 4px #f43f5e)
+    drop-shadow(0 0 9px #a855f7);
+  --accent: #ff688c;
+  --sign: #1c1136;
+  --on-sign: #6ef4ff;
+  --ink: #f6f7ff;
+  --muted: #d3d3ff;
+  --line: #22d3ee;
+  --depth: #3851a5;
+  --glint: #b8ccff38;
+  --button: #1c1a44ee;
+  --panel: linear-gradient(145deg, #282154ed, #100f2ef5);
+  --surface: #25224fef;
+  --scrim: #05051ac4;
+  --action: linear-gradient(120deg, #93ffff, #22d3ee 75%);
+  --action-top: #d7ffff;
+  --action-base: #1ba0b7;
+  --action-edge: #22d3ee;
+  --on-action: #0f1236;
+  --action-shadow: none;
+  --badge: #ff809f;
+  --on-badge: #200f2d;
+  --switch: #0aa9c7;
+  --off: #635991;
+  --star: #ffdc57;
+  --empty-star: #45476f;
+  --inactive: #262644;
+  --inactive-ink: #c6c6e5;
+  --chapter: #252056;
+  --second: #3b1a4d;
+  --third: #182d53;
+  --fourth: #33215b;
+  --fifth: #13314b;
+  --track: #423771;
+  --progress: linear-gradient(90deg, #a855f7, #22d3ee);
+  --stage: #382267;
+  --rack: linear-gradient(#31215ce6, #151338eb);
+  --rack-edge: #a855f7;
+  --rack-light: #bd82ff77;
+  --slot: #0b102d;
+  --slot-shadow: inset 0 0 0 1px #48d7ee, inset 0 0 10px #22d3ee55;
+  --pop: #ffbe79;
+  --magnet: #ff7996;
+  --shuffle: #50edff;
+  --undo: #d99bff;
+  --warn: #ff7894;
+  --rim: #352557;
+  --rim-shine: #22d3ee;
+  --spark: #22d3ee;
+  --plaque: #241745;
+  --plaque-edge: #9d51f6;
+  --plaque-ink: #86faff;
+}
+
+[data-theme="porcelain"] {
+  color-scheme: light;
+  --paper: #edf8ff;
+  --texture:
+    url("./clouds.svg") center top / 100% auto repeat-y,
+    repeating-linear-gradient(7deg, #1e3a8a07 0 1px, transparent 1px 5px),
+    linear-gradient(#cde8ff, #fffff6 42%, #dbeffd);
+  --frame: radial-gradient(ellipse at top, #437eb9, #1e3a8a 60%, #071940);
+  --wash: radial-gradient(ellipse, #fffff850, transparent 70%);
+  --table: linear-gradient(#eef8ffde, #eefbff77, #dbecfabb);
+  --stripe: #1d4ed8;
+  --trim: #fffbef;
+  --awning-shadow: drop-shadow(0 3px #d97706) drop-shadow(0 4px 3px #17297640);
+  --title: #1e3a8a;
+  --stroke: #fffef7;
+  --title-shadow: drop-shadow(0 0.045em #1d4ed8) drop-shadow(0 0.04em #d97706);
+  --accent: #be3227;
+  --sign: #1e3a8a;
+  --on-sign: #ffe1a3;
+  --ink: #152e68;
+  --muted: #334f7a;
+  --line: #1e3a8a;
+  --depth: #304e91;
+  --glint: #fff;
+  --button: linear-gradient(#fffef9, #e1f2ff);
+  --panel: linear-gradient(142deg, #fffefa, #e3f2ff);
+  --surface: #fbfdff;
+  --scrim: #071c44ad;
+  --action: linear-gradient(#3461de, #1e3a8a);
+  --action-top: #89bdff;
+  --action-base: #152e68;
+  --action-edge: #142f70;
+  --on-action: #fffdf2;
+  --action-shadow: 0 2px #122955;
+  --badge: #b73126;
+  --on-badge: white;
+  --switch: #1d4ed8;
+  --off: #809cc0;
+  --star: #ffbc32;
+  --empty-star: #bfd2e3;
+  --inactive: #dfeaf4;
+  --inactive-ink: #395176;
+  --chapter: #c5def5;
+  --second: #efdfba;
+  --third: #c6deed;
+  --fourth: #d1ebe8;
+  --fifth: #cedafa;
+  --track: #b5cce6;
+  --progress: linear-gradient(#fbd873, #d97706);
+  --stage: #c3def5;
+  --rack: linear-gradient(#f9ffff, #abc8e5 65%, #f8ffff);
+  --rack-edge: #1e3a8a;
+  --rack-light: #d97706;
+  --slot: radial-gradient(ellipse at 50% 70%, #fff, #eaf6ff 56%, #87abd4);
+  --slot-shadow: inset 0 0 0 2px #1d4ed8, inset 0 0 0 3px #fff;
+  --pop: #99510a;
+  --magnet: #be3227;
+  --shuffle: #15666f;
+  --undo: #1d4ed8;
+  --warn: #be3227;
+  --rim: #1e3a8a;
+  --rim-shine: #edfaff;
+  --plaque: #1e3a8a;
+  --plaque-edge: #d97706;
+}
+
+:root[data-hell] {
+  --paper: #25121b;
+  --texture: none;
+  --frame: radial-gradient(ellipse at center, #732019, #25121b);
+}

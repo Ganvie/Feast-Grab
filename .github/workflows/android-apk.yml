@@ -1,0 +1,76 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK Platform 36
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Install dependencies and verify
+        run: |
+          npm ci
+          npm run typecheck
+          npm run test
+          npm run build
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          chmod +x android/gradlew
+          ./android/gradlew -p android :app:assembleDebug
+
+      - name: Rename APK for download
+        run: |
+          mkdir -p release
+          cp android/app/build/outputs/apk/debug/app-debug.apk release/FeastGrab-debug.apk
+          ls -lh release/FeastGrab-debug.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FeastGrab-debug-apk
+          path: release/FeastGrab-debug.apk
+          if-no-files-found: error
+
+      - name: Publish latest Debug APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="apk-latest"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release/FeastGrab-debug.apk --clobber
+          else
+            gh release create "$TAG" release/FeastGrab-debug.apk \
+              --title "抓大餐 Feast Grab (Android Debug APK)" \
+              --notes "自动构建的 Android Debug 安装包，直接下载 FeastGrab-debug.apk 并在安卓手机上安装。"
+          fi
