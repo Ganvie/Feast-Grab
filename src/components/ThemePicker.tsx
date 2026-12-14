@@ -18,14 +18,20 @@ export function FoodPicker({ foodStyle, selectFood }: FoodPickerProps) {
   return (
     <div className={s.foodPicker} role="group" aria-label="美食画风">
       <h3>美食画风</h3>
-      {(["model3d", "cartoon"] as const).map((id) => (
+      {(
+        [
+          ["goose", "🪿", "美食大鹅"],
+          ["model3d", "🧊", "3D 立体"],
+          ["cartoon", "😊", "Q 版卡通"],
+        ] as const
+      ).map(([id, icon, label]) => (
         <button
           key={id}
           aria-pressed={id === foodStyle}
           onClick={() => selectFood(id)}
         >
-          <span aria-hidden="true">{id === "model3d" ? "🧊" : "😊"}</span>
-          {id === "model3d" ? "3D 立体建模" : "Q 版卡通"}
+          <span aria-hidden="true">{icon}</span>
+          {label}
         </button>
       ))}
     </div>

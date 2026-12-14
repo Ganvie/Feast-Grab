@@ -1,10 +1,11 @@
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { platform } from "./platform/platform";
 import { sound } from "./engine/SoundManager";
-import { type Level, levels, hell } from "./data/levels";
+import { type Level, levels, makeHellLevel } from "./data/levels";
 import { persist, record, type Save } from "./storage/saveStore";
 import { HomeScreen } from "./components/HomeScreen";
 import { ThemeModal } from "./components/ThemePicker";
+import { HellPicker } from "./components/HellPicker";
 import "./components/themes.css";
 import { CollectionModal, SettingsModal } from "./components/CollectionModal";
 import { LevelSelect } from "./components/LevelSelect";
@@ -18,7 +19,9 @@ export default function App({ initial }: { initial: Save }) {
       setSave((old) => ({ ...old, foodStyle })),
   };
   const [preview, setPreview] = useState(false);
-  const [modal, setModal] = useState<"collection" | "settings" | "theme">();
+  const [modal, setModal] = useState<
+    "collection" | "settings" | "theme" | "hell"
+  >();
   const [screen, setScreen] = useState<"home" | "map" | Level>("home");
   const [round, setRound] = useState(0);
   const nav = useRef<Navigation>({ back: () => {}, hide: () => {} });
@@ -66,7 +69,7 @@ export default function App({ initial }: { initial: Save }) {
         <HomeScreen
           save={save}
           map={map}
-          hell={() => setScreen(hell)}
+          hell={() => setModal("hell")}
           open={setModal}
         />
       ) : screen === "map" ? (
@@ -95,6 +98,18 @@ export default function App({ initial }: { initial: Save }) {
         />
       )}
       {modal === "collection" && <CollectionModal close={close} save={save} />}
+      {modal === "hell" && (
+        <HellPicker
+          value={save.hellLayers}
+          records={save.hellRecords}
+          change={(hellLayers) => setSave((old) => ({ ...old, hellLayers }))}
+          close={close}
+          play={() => {
+            close();
+            setScreen(makeHellLevel(save.hellLayers));
+          }}
+        />
+      )}
       {modal === "theme" && (
         <ThemeModal
           {...foodPicker}

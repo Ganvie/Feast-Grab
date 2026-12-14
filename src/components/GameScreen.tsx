@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState, useReducer } from "react";
 import {
   Pause,
+  Palette,
   Timer,
   Undo2,
   Magnet,
   Shuffle,
   Inbox as Tray,
 } from "lucide-react";
-import { GameEngine } from "../engine/GameEngine";
+import { GameEngine } from "../engine3d/GameEngine";
 import { GameRules } from "../core/GameRules";
 import type { Tool } from "../core/types";
-import { hellBonusSeconds, type Level } from "../data/levels";
-import { foodURL } from "../engine/FoodSprites";
+import { type Level } from "../data/levels";
+import { foodURL } from "../engine3d/icons";
 import { watchShake } from "../platform/platform";
 import { PauseModal } from "./PauseModal";
 import type { FoodPickerProps } from "./ThemePicker";
@@ -50,7 +51,10 @@ export function GameScreen({
   navigation,
 }: Props) {
   const [g] = useState(() => new GameRules(level));
+  const [notice, setNotice] = useState("");
+  const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null),
+    effects = useRef<HTMLCanvasElement>(null),
     engine = useRef<GameEngine>();
   const [, refresh] = useReducer((n: number) => n + 1, 0);
   const [message, setMessage] = useState("");
@@ -61,7 +65,10 @@ export function GameScreen({
       setShowResult(false);
       return;
     }
-    const id = setTimeout(() => setShowResult(true), 360);
+    const id = setTimeout(
+      () => setShowResult(true),
+      g.phase === "won" ? 780 : 360,
+    );
     return () => clearTimeout(id);
   }, [g.phase]);
   const notify = useRef(save);
@@ -70,8 +77,22 @@ export function GameScreen({
     let saved = 0,
       finalized = false,
       timer = 0;
+    const context = canvas.current!.getContext("webgl2", {
+      alpha: true,
+      antialias: true,
+    });
+    if (!context) {
+      setNotice(
+        "此设备无法开启 WebGL 2。请打开硬件加速，或更新浏览器和 Android 系统 WebView 后重试。",
+      );
+      navigation.current = { back: leave, hide: () => {} };
+      return;
+    }
     const game = new GameEngine(
       canvas.current!,
+      context,
+      box.current!,
+      effects.current!,
       g,
       haptic,
       foodStyle,
@@ -89,6 +110,7 @@ export function GameScreen({
         }
         refresh();
       },
+      setNotice,
     );
     engine.current = game;
     navigation.current = {
@@ -125,7 +147,7 @@ export function GameScreen({
             : g.dock.length === 6
               ? "只剩一格，下一件必须消除！"
               : level.hell
-                ? `三消 +${hellBonusSeconds} 秒 · 长按透视 · 无复活`
+                ? `三消 +${level.bonusSeconds} 秒 · ${level.layers ? "长按透视" : "纯平铺"} · 无复活`
                 : level.id === 15 && g.wave === level.waves.length
                   ? "压轴彩蛋 · 找出脆皮烧鹅！"
                   : "点击露出的美食，三个相同自动消除");
@@ -138,8 +160,10 @@ export function GameScreen({
         <div>
           <small>
             {preview ? "预览 · " : ""}
-            {level.hell ? "🔥 地狱模式" : "第 " + level.id + " 关"}　{g.wave}/
-            {level.waves.length} 波
+            {level.hell
+              ? `🔥 地狱模式 · ${level.layers}层 · `
+              : "第 " + level.id + " 关　"}
+            {g.wave}/{level.waves.length} 波
           </small>
           <h2>{level.name}</h2>
         </div>
@@ -162,14 +186,23 @@ export function GameScreen({
         {g.guide && <button onClick={() => act("skip")}>跳过</button>}
       </div>
       <div className={s.table}>
-        <div>
-          <canvas
-            aria-label="美食盘"
-            ref={canvas}
-            onContextMenu={(e) => e.preventDefault()}
-          />
-        </div>
+        <div
+          ref={box}
+          aria-label="美食盘"
+          onContextMenu={(e) => e.preventDefault()}
+        />
       </div>
+      <canvas className={s.webgl} ref={canvas} aria-hidden="true" />
+      {notice && (
+        <div className={s.overlay}>
+          <article role="alert">
+            <h2>3D 画面不可用</h2>
+            <p>{notice}</p>
+            <button onClick={leave}>返回</button>
+          </article>
+        </div>
+      )}
+      <canvas ref={effects} className={s.vfx} aria-hidden="true" />
       <div className={s.stage + " " + (!g.board.length ? s.attention : "")}>
         备菜盘
         {Array.from({ length: 3 }, (_, i) => {
@@ -177,6 +210,7 @@ export function GameScreen({
           return (
             <button
               disabled={!p}
+              data-prep={i}
               data-stage={p?.id}
               key={i}
               onClick={() =>
@@ -196,6 +230,22 @@ export function GameScreen({
             </button>
           );
         })}
+        <button
+          className={s.cycle}
+          aria-label="切换美食画风"
+          title="切换美食画风"
+          onClick={() =>
+            selectFood(
+              foodStyle === "goose"
+                ? "model3d"
+                : foodStyle === "model3d"
+                  ? "cartoon"
+                  : "goose",
+            )
+          }
+        >
+          <Palette size={19} />
+        </button>
       </div>
       <div
         aria-label="七格暂存槽"
@@ -231,7 +281,7 @@ export function GameScreen({
           </button>
         ))}
       </div>
-      {g.phase === "paused" && (
+      {!notice && g.phase === "paused" && (
         <PauseModal
           foodStyle={foodStyle}
           selectFood={selectFood}
@@ -240,7 +290,7 @@ export function GameScreen({
           leave={leave}
         />
       )}
-      {g.ended && showResult && (
+      {!notice && g.ended && showResult && (
         <ResultModal
           g={g}
           preview={preview}

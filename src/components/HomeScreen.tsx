@@ -7,7 +7,7 @@ import {
   ChevronRight,
   Star,
 } from "lucide-react";
-import { hellGroups } from "../data/levels";
+import { groupsOf, makeHellLevel, recordKey } from "../data/levels";
 import { Mascot } from "./Mascot";
 import type { Save } from "../storage/saveStore";
 import s from "./ui.module.css";
@@ -59,9 +59,9 @@ export function HomeScreen({
       </div>
       <footer>
         <Star size={18} fill="#ffbf29" /> {save.stars.reduce((a, b) => a + b)} /
-        45 <i /> <Flame size={18} fill="#ee5935" />{" "}
-        {save.hell.wins ? "地狱厨神" : "地狱最佳"}　{save.hell.groups} /{" "}
-        {hellGroups}
+        45 <i /> <Flame size={18} fill="#ee5935" /> 地狱 {save.hellLayers} 层　
+        {save.hellRecords[recordKey(save.hellLayers)]?.groups ?? 0} /{" "}
+        {groupsOf(makeHellLevel(save.hellLayers))}
       </footer>
     </section>
   );

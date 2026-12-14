@@ -1,6 +1,6 @@
 import { ChevronLeft, LockKeyhole, Star } from "lucide-react";
 import { levels, chapters, type Level } from "../data/levels";
-import { foodURL } from "../engine/FoodSprites";
+import { foodURL } from "../engine3d/icons";
 import type { Save } from "../storage/saveStore";
 import s from "./ui.module.css";
 export function LevelSelect({

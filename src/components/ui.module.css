@@ -264,7 +264,7 @@ footer i {
   margin-left: auto;
   color: var(--muted);
 }
-input {
+input[type="checkbox"] {
   appearance: none;
   width: 42px;
   height: 24px;
@@ -273,10 +273,10 @@ input {
   background: var(--off);
   padding: 3px;
 }
-input:checked {
+input[type="checkbox"]:checked {
   background: var(--switch);
 }
-input:before {
+input[type="checkbox"]:before {
   content: "";
   display: block;
   width: 18px;
@@ -285,7 +285,7 @@ input:before {
   border-radius: 50%;
   transition: transform 0.12s;
 }
-input:checked:before {
+input[type="checkbox"]:checked:before {
   transform: translateX(18px);
 }
 .route {
@@ -404,6 +404,9 @@ input:checked:before {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 5px;
 }
+.album div:last-child {
+  font-size: 11px;
+}
 .album div {
   border-radius: 13px;
   background: var(--chapter);
@@ -513,14 +516,28 @@ input:checked:before {
   position: relative;
   width: min(100cqw, 100cqh);
   aspect-ratio: 1;
-}
-.table canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
   touch-action: none;
   cursor: pointer;
-  filter: drop-shadow(0 6px 3px #8d371d35);
+}
+.webgl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 5px 4px #62271838);
+}
+.vfx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+.vfx[data-moving] ~ :is(.stage, .dock) img {
+  visibility: hidden;
 }
 .stage {
   display: flex;
@@ -542,6 +559,12 @@ input:checked:before {
   border: 1px dashed var(--off);
   border-radius: 14px;
   box-shadow: none;
+}
+.stage button.cycle {
+  margin-left: 4px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 50%;
 }
 .stage img,
 .dock img {
@@ -633,18 +656,22 @@ input:checked:before {
 .foodPicker {
   margin: 15px 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
 }
 .foodPicker h3 {
   grid-column: 1 / -1;
   font-size: 16px;
 }
 .foodPicker button {
-  font-size: clamp(12px, 3.45vw, 15px);
+  font-size: clamp(12px, 3.35vw, 14px);
+  flex-direction: column;
   padding: 6px 2px;
-  gap: 4px;
+  gap: 2px;
   border-radius: 14px;
+}
+.foodPicker button span {
+  font-size: 20px;
 }
 .foodPicker button[aria-pressed="true"] {
   background: var(--badge);
@@ -805,8 +832,113 @@ input:checked:before {
 :global(html[data-theme="porcelain"]) .dock div {
   border-radius: 50%;
 }
+.overlay article.hellPicker {
+  max-width: 390px;
+  background:
+    radial-gradient(ellipse at 50% 30%, #85312b, transparent 53%),
+    linear-gradient(#441a2b, #251528);
+  color: #fff3d9;
+  border: 3px solid #ffae51;
+  box-shadow:
+    inset 0 3px #ffdc8b55,
+    0 6px #9d391b,
+    0 12px 34px #260b20aa;
+}
+.hellPicker header {
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.hellPicker header h2 {
+  margin: 0;
+  font-size: 21px;
+}
+.hellPicker header button {
+  position: absolute;
+  right: 0;
+}
+.hellPicker button {
+  color: #ffdfac;
+  background: #512738;
+  border: 1px solid #cb6d47;
+  box-shadow:
+    inset 0 2px #ffc08a20,
+    0 2px #201323;
+  border-radius: 13px;
+}
+.hellPicker button:disabled {
+  opacity: 0.45;
+}
+.layerPreview {
+  display: grid;
+  justify-items: center;
+  margin: 21px 0 16px;
+}
+.layerPreview span {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #ffd2a2;
+}
+.layerPreview strong {
+  font-size: 64px;
+  color: #ffdf6a;
+  line-height: 1.2;
+  text-shadow:
+    0 4px #9c2f12,
+    0 0 28px #ff6500;
+}
+.layerPreview small {
+  font-size: 20px;
+}
+.layerPreview b {
+  font-size: 14px;
+  color: #ffdfbb;
+}
+.layerSlider {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.layerSlider input {
+  accent-color: #ffab37;
+  min-width: 0;
+  flex: 1;
+  height: 36px;
+  margin: 0;
+}
+.presets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin: 14px 0;
+}
+.presets button {
+  flex-direction: column;
+  gap: 0;
+  padding: 6px 0;
+  font-size: 17px;
+}
+.presets small {
+  font-size: 11px;
+}
+.presets [aria-pressed="true"],
+.overlay .hellPicker > button {
+  background: linear-gradient(#ffe670, #ff952b);
+  color: #5b1e16;
+  border-color: #ffe699;
+  box-shadow:
+    0 3px #c24a19,
+    inset 0 2px #fff6b3;
+}
+.overlay .hellPicker p {
+  color: #ffdbbc;
+  font-size: 13px;
+}
 .hell {
   background: radial-gradient(ellipse at center, #a73219, #481623 60%, #25121b);
+}
+.hell > header button {
+  color: var(--ink);
 }
 .hell > header div,
 .hell .meter,
@@ -819,6 +951,13 @@ input:checked:before {
 }
 .hell .stage {
   background: #9c4a37;
+}
+.hell > header div {
+  padding-left: 0;
+}
+.hell > header small {
+  font-size: clamp(10px, 3vw, 12px);
+  white-space: nowrap;
 }
 @media (max-height: 650px) {
   .game {

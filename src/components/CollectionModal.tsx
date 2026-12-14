@@ -1,7 +1,6 @@
 import { LockKeyhole, X } from "lucide-react";
-import { hellGroups } from "../data/levels";
 import { foods } from "../data/foods";
-import { foodURL } from "../engine/FoodSprites";
+import { foodURL } from "../engine3d/icons";
 import { motionPermission } from "../platform/platform";
 import type { Save } from "../storage/saveStore";
 import type { Dispatch, SetStateAction } from "react";
@@ -90,8 +89,9 @@ export function SettingsModal({
         ))}
         <p>左右摇动手机将消耗一次颠勺。震动与摇动需设备支持。</p>
         <h3>🔥 地狱战绩</h3>
+        {save.hell.wins > 0 && <p>最高通关层数　{save.bestHellLayers} 层</p>}
         <p>
-          最佳 {save.hell.groups}/{hellGroups} 组 · 最高 {save.hell.combo} 连击
+          历档最佳 {save.hell.groups} 组 · 最高 {save.hell.combo} 连击
         </p>
         <p>
           通关 {save.hell.wins} 次 · 最快{" "}

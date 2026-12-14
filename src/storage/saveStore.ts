@@ -1,13 +1,18 @@
 import type { GameRules } from "../core/GameRules";
 import type { FoodStyle } from "../data/foods";
+import { defaultHellLayers, validLayers, recordKey } from "../data/levels";
 import { readTheme, type UiTheme } from "../data/themes";
 import { platform } from "../platform/platform";
+type Stats = { groups: number; wins: number; fastest: number; combo: number };
 const key = "feast-grab.v1";
 export function fresh() {
   return {
-    version: 1,
+    version: 2,
+    hellRecords: {} as Record<string, Stats>,
     theme: "cozy" as UiTheme,
-    foodStyle: "model3d" as FoodStyle,
+    foodStyle: "goose" as FoodStyle,
+    hellLayers: defaultHellLayers,
+    bestHellLayers: 0,
     stars: Array<number>(15).fill(0),
     collection: [] as number[],
     sound: true,
@@ -22,7 +27,7 @@ export async function loadSave(): Promise<Save> {
     const data: Save = JSON.parse((await platform.read(key)) ?? "null");
     const valid = (n: number) => Number.isInteger(n) && n >= 0;
     if (
-      data.version === 1 &&
+      [1, 2].includes(data.version) &&
       [data.sound, data.haptic, data.shake].every(
         (x) => typeof x === "boolean",
       ) &&
@@ -35,8 +40,28 @@ export async function loadSave(): Promise<Save> {
     )
       return {
         ...data,
+        version: 2,
+        hellRecords: Object.fromEntries(
+          Object.entries(data.hellRecords ?? {}).filter(
+            ([k, h]) =>
+              /^v2-(0|[1-9]\d?|100)$/.test(k) &&
+              h &&
+              [h.groups, h.combo, h.wins].every(valid) &&
+              Number.isFinite(h.fastest) &&
+              h.fastest >= 0,
+          ),
+        ),
         theme: readTheme(data.theme),
-        foodStyle: data.foodStyle === "cartoon" ? "cartoon" : "model3d",
+        hellLayers: validLayers(data.hellLayers)
+          ? data.hellLayers
+          : defaultHellLayers,
+        bestHellLayers: validLayers(data.bestHellLayers)
+          ? data.bestHellLayers
+          : 0,
+        foodStyle:
+          data.foodStyle === "cartoon" || data.foodStyle === "model3d"
+            ? data.foodStyle
+            : "goose",
       };
   } catch {
     /* Missing, inaccessible or damaged storage. */
@@ -54,15 +79,23 @@ export function record(save: Save, g: GameRules, preview: boolean): Save {
   if (preview) return save;
   if (g.level.hell) {
     if (!g.ended) return save;
-    const h = save.hell,
-      win = g.phase === "won";
+    const win = g.phase === "won",
+      k = recordKey(g.level.layers);
+    const update = (h: Stats) => ({
+      groups: Math.max(g.groups, h.groups),
+      combo: Math.max(h.combo, g.maxCombo),
+      wins: h.wins + Number(win),
+      fastest: win ? Math.min(h.fastest || Infinity, g.elapsed) : h.fastest,
+    });
     return {
       ...save,
-      hell: {
-        groups: Math.max(g.groups, h.groups),
-        combo: Math.max(h.combo, g.maxCombo),
-        wins: h.wins + Number(win),
-        fastest: win ? Math.min(h.fastest || Infinity, g.elapsed) : h.fastest,
+      bestHellLayers: win
+        ? Math.max(save.bestHellLayers, g.level.layers)
+        : save.bestHellLayers,
+      hell: update(save.hell),
+      hellRecords: {
+        ...save.hellRecords,
+        [k]: update(save.hellRecords[k] ?? fresh().hell),
       },
     };
   }

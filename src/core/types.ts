@@ -2,12 +2,8 @@ export interface Point {
   x: number;
   y: number;
 }
-export interface Pose extends Point {
+export interface Item {
   layer: number;
-  angle: number;
-  slot: number;
-}
-export interface Item extends Pose {
   id: number;
   foodType: number;
 }

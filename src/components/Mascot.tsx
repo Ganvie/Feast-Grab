@@ -1,4 +1,4 @@
-import { foodURL } from "../engine/FoodSprites";
+import { foodURL } from "../engine3d/icons";
 import type { FoodStyle } from "../data/foods";
 export function Mascot({ foodStyle }: { foodStyle: FoodStyle }) {
   return (

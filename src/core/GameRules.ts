@@ -1,5 +1,5 @@
-import { hellBonusSeconds, type Level } from "../data/levels";
-import { generate, layout, restore } from "./LevelGenerator";
+import { type Level } from "../data/levels";
+import { generate } from "./LevelGenerator";
 import { insert, magnetTarget } from "./DockManager";
 import type { Action, Item, Phase, Result, Source, Tool } from "./types";
 const reject = (message?: string) => ({ ok: false, message });
@@ -25,6 +25,13 @@ export class GameRules {
   maxCombo = 0;
   score = 0;
   guide: boolean;
+  readonly targets: number[];
+  guided(item: Item) {
+    return (
+      this.guide &&
+      this.targets.slice(this.groups * 3, this.groups * 3 + 3).includes(item.id)
+    );
+  }
   private lastClear = -Infinity;
   private clock = 0;
   constructor(readonly level: Level) {
@@ -32,6 +39,12 @@ export class GameRules {
     this.board = this.pending.shift()!;
     this.left = level.limit * 1000;
     this.guide = level.id === 1;
+    this.targets = this.guide
+      ? this.board
+          .slice(-6)
+          .reverse()
+          .map((item) => item.id)
+      : [];
     this.tools = level.hell
       ? { pop: 0, magnet: 0, shuffle: 1, undo: 1 }
       : {
@@ -84,7 +97,7 @@ export class GameRules {
       if (this.level.hell)
         this.left = Math.min(
           this.level.limit * 1000,
-          this.left + hellBonusSeconds * 1000,
+          this.left + this.level.bonusSeconds * 1000,
         );
       if (this.groups >= 2) this.guide = false;
     }
@@ -113,7 +126,7 @@ export class GameRules {
     if (kind === "revive" && this.canRevive) {
       this.bonus = 30000;
       this.left += this.bonus;
-      this.board = restore(this.board, this.dock.splice(0, 3), this.seed);
+      this.board.push(...this.dock.splice(0, 3));
       this.combo = 0;
       this.lastClear = -Infinity;
       this.lastPick = undefined;
@@ -147,7 +160,7 @@ export class GameRules {
         at = source.findIndex((b) => b.id === action.id);
       if (at < 0) return reject();
       const item = source[at];
-      if (this.guide && (item.foodType !== this.guideType || item.layer !== 2))
+      if (this.guide && !this.guided(item))
         return reject("先点绿圈里的美食，凑齐三个");
       source.splice(at, 1);
       this.lastPick = { item, source: action.source };
@@ -177,8 +190,7 @@ export class GameRules {
         if (!this.lastPick) return reject("只能撤回上一次未消除的拾取");
         const { item, source } = this.lastPick;
         this.dock.splice(this.dock.indexOf(item), 1);
-        if (source === "board")
-          this.board = restore(this.board, [item], this.seed, this.level.hell);
+        if (source === "board") this.board.push(item);
         else this.staging.push(item);
         break;
       }
@@ -192,11 +204,7 @@ export class GameRules {
       case "shuffle":
         if (this.board.length < 2) return reject("至少需要两件食材");
         this.offset += 73 * this.tools.shuffle;
-        this.board = layout(
-          this.board.slice().reverse(),
-          this.seed,
-          this.level.hell,
-        );
+        this.board.reverse();
         this.phase = "shuffling";
         break;
     }

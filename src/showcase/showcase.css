@@ -1,0 +1,644 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #382b2b;
+  background: #faf8f3;
+  --accent: #cd4e2c;
+  --ink: #382b2b;
+}
+body,
+h1,
+h2 {
+  margin: 0;
+}
+button {
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:focus-visible {
+  outline: 3px solid #d9683e;
+  outline-offset: 2px;
+}
+main {
+  max-width: 1740px;
+  padding: 0 3.6vw;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+header,
+.bar,
+.group,
+.brand,
+.label,
+nav,
+button:not(.card),
+.metrics,
+.actions,
+footer {
+  display: flex;
+  align-items: center;
+}
+header,
+.bar {
+  justify-content: space-between;
+}
+header {
+  min-height: 104px;
+  border-bottom: 1px solid #e6ded4;
+  gap: 14px;
+}
+.brand {
+  gap: 13px;
+}
+.logo {
+  width: 52px;
+  height: 52px;
+  background: var(--accent);
+  border-radius: 19px;
+  display: grid;
+  place-items: center;
+  transform: rotate(-6deg);
+}
+.logo svg {
+  width: 90%;
+}
+h1 {
+  font-size: 27px;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+}
+small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #705e56;
+  font-weight: 500;
+}
+.brand small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #a74930;
+  margin-bottom: 4px;
+}
+button:not(.card) {
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 16px;
+  border-radius: 50px;
+  min-height: 42px;
+  white-space: nowrap;
+}
+button svg,
+footer svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+nav {
+  padding: 4px;
+  background: #eee9e0;
+  border-radius: 50px;
+}
+nav button[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+  box-shadow: 0 3px 7px #45301c26;
+}
+button.mute {
+  border: 1px solid #dcd6cc;
+}
+.bar {
+  padding: 20px 0;
+}
+.group {
+  gap: 4px;
+}
+.group button[aria-pressed="true"] {
+  color: var(--accent);
+  background: #fbe5da;
+}
+.gallery {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 22px);
+  flex: 1;
+  min-height: clamp(370px, 31vw, 530px);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  inset: 0;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  touch-action: none;
+  user-select: none;
+  position: relative;
+  background: linear-gradient(153deg, #ffffff4f, transparent 68%), var(--wash);
+  border-radius: 26px;
+  box-shadow: inset 0 0 0 1px #563e2510;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+.card:active {
+  cursor: grabbing;
+}
+.style0 {
+  --wash: #edd5c1;
+  --badge: #ad512b;
+}
+.style1 {
+  --wash: #dbe9e3;
+  --badge: #266e65;
+}
+.style2 {
+  --wash: #f3deae;
+  --badge: #946116;
+}
+.style4 {
+  --wash: #cfdfed;
+  --badge: #2a6389;
+}
+.style3 {
+  --wash: #e2e1f3;
+  --badge: #5b559b;
+}
+.label {
+  width: 100%;
+  padding: clamp(11px, 1.12vw, 22px);
+  gap: 9px;
+}
+.label b {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: white;
+  background: var(--badge);
+  font:
+    bold 22px "Segoe UI",
+    sans-serif;
+  width: 44px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+}
+.label svg {
+  margin-left: auto;
+  color: var(--badge);
+}
+h2 {
+  font-size: clamp(15px, 1.24vw, 23px);
+  line-height: 1.4;
+  margin-bottom: 2px;
+}
+.window {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.window i {
+  display: block;
+  background: #ffffff65;
+  box-shadow: inset 0 1px 4px #66441a35;
+  aspect-ratio: 1;
+}
+.metrics {
+  align-self: center;
+  gap: 10px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: #675851;
+  padding: 24px 0;
+}
+.metrics em {
+  height: 11px;
+  width: 1px;
+  background: #52332140;
+}
+.actions {
+  justify-content: center;
+  gap: 10px;
+  margin: 30px 0 18px;
+}
+.actions button {
+  background: white;
+  border: 1px solid #e8e0d7;
+  box-shadow: 0 2px 3px #56250e0a;
+  padding: 0 23px;
+  min-height: 50px;
+}
+.actions button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+  border-color: transparent;
+}
+footer {
+  font-size: 13px;
+  color: #776e66;
+  justify-content: center;
+  gap: 8px;
+  padding-bottom: 30px;
+}
+footer svg {
+  width: 16px;
+}
+.error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #fff9efed;
+  z-index: 2;
+  border-radius: 24px;
+  padding: 24px;
+}
+.glow {
+  filter: drop-shadow(0 0 7px #ffc619);
+}
+.solo {
+  max-width: none;
+  position: fixed;
+  inset: 0;
+  background: #faf8f3;
+  overflow: auto;
+  padding: 0;
+}
+.solo .brand,
+.solo footer {
+  display: none;
+}
+.solo header {
+  min-height: 0;
+  justify-content: center;
+  padding: 8px 12px;
+  border: 0;
+}
+.solo .bar {
+  padding: 6px 14px;
+}
+.solo .actions {
+  margin: 10px 0;
+}
+.solo .card {
+  border-radius: 0;
+}
+.solo .label svg {
+  width: 30px;
+  height: 30px;
+}
+.solo .gallery {
+  min-height: 220px;
+}
+@media (max-width: 600px) {
+  .solo header {
+    flex-wrap: nowrap;
+    gap: 3px;
+  }
+  .solo .mute {
+    font-size: 0;
+    gap: 0;
+  }
+  .solo nav button {
+    font-size: 11px;
+    padding: 0 3px;
+  }
+  .solo .bar {
+    padding: 3px;
+  }
+  .metrics:has(span:nth-of-type(3)) {
+    font-size: 9px;
+    gap: 3px;
+  }
+}
+@media (max-height: 500px) {
+  .solo .gallery {
+    min-height: 145px;
+  }
+  .solo .bar,
+  .solo header {
+    padding: 0 6px;
+  }
+  .solo .actions {
+    margin: 3px 0;
+  }
+  .solo .actions button {
+    min-height: 36px;
+  }
+}
+.solo .gallery {
+  grid-template-columns: 1fr;
+}
+.solo .card .label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+.solo .metrics {
+  position: absolute;
+  bottom: 0;
+  padding: 12px;
+}
+.solo .window {
+  margin: 35px 0;
+  width: 100%;
+}
+@media (hover: hover) {
+  button:not(.card, [aria-pressed="true"]):hover {
+    background: #eee6dd;
+  }
+  .card:hover {
+    box-shadow: inset 0 0 0 2px var(--badge);
+  }
+}
+@media (max-width: 1150px) {
+  main {
+    padding: 0 18px;
+  }
+  header {
+    min-height: 86px;
+  }
+  .label {
+    gap: 7px;
+    padding: 14px;
+  }
+  .label b {
+    width: 34px;
+    font-size: 18px;
+    border-radius: 11px;
+  }
+  .label svg {
+    width: 15px;
+  }
+  .metrics {
+    font-size: 12px;
+    gap: 6px;
+  }
+  button:not(.card) {
+    padding: 0 11px;
+  }
+  .gallery {
+    min-height: 325px;
+  }
+}
+@media (max-width: 970px) {
+  main {
+    padding: 0 12px;
+  }
+  header {
+    flex-wrap: wrap;
+    padding: 12px 0;
+    gap: 12px;
+    border: 0;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  .logo {
+    width: 43px;
+    height: 43px;
+    border-radius: 15px;
+  }
+  .brand {
+    gap: 9px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+  }
+  nav button {
+    flex: 1;
+  }
+  button:not(.card) {
+    font-size: 13px;
+    min-height: 38px;
+    gap: 5px;
+    padding: 0 8px;
+  }
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    min-height: 650px;
+  }
+  .solo .gallery {
+    grid-template-rows: 1fr;
+  }
+  .bar {
+    padding: 0 0 10px;
+  }
+  .card {
+    border-radius: 20px;
+  }
+  .metrics {
+    padding: 12px 0;
+  }
+  .actions {
+    gap: 6px;
+    margin: 14px 0;
+  }
+  footer {
+    font-size: 12px;
+    padding-bottom: 14px;
+  }
+}
+@media (max-width: 570px) {
+  .gallery {
+    min-height: 531px;
+  }
+  .label {
+    padding: 10px;
+    gap: 7px;
+  }
+  .label b {
+    width: 29px;
+    font-size: 16px;
+    border-radius: 9px;
+  }
+  .label svg {
+    width: 13px;
+  }
+  .label small {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  h2 {
+    font-size: 14px;
+    margin: 0;
+  }
+  .metrics {
+    font-size: 11px;
+    padding: 8px 0;
+  }
+  .actions button {
+    flex: 1;
+    flex-direction: column;
+    border-radius: 14px;
+    font-size: 12px;
+    min-height: 58px;
+    padding: 0;
+  }
+  .group {
+    gap: 0;
+  }
+  .group button {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .group:first-child svg {
+    display: none;
+  }
+  footer {
+    font-size: 11px;
+    gap: 3px;
+  }
+}
+@media (max-width: 385px) {
+  main {
+    padding: 0 7px;
+  }
+  .gallery {
+    gap: 6px;
+    min-height: 498px;
+  }
+  .group button,
+  nav button,
+  .actions button {
+    font-size: 11px;
+    padding: 0 4px;
+  }
+  .group svg,
+  .card .label svg,
+  footer svg {
+    display: none;
+  }
+  .metrics {
+    font-size: 10px;
+  }
+  .label {
+    padding: 8px;
+  }
+}
+.report {
+  max-width: none;
+  height: 100vh;
+  padding: 0 2.3vw 2.3vw;
+}
+.report header {
+  border: none;
+  min-height: 7.8vw;
+}
+.report h1 {
+  font-size: 2.1vw;
+}
+.report .brand small {
+  font-size: 0.78vw;
+}
+.report .logo {
+  width: 4vw;
+  height: 4vw;
+  border-radius: 1.35vw;
+}
+.report strong {
+  font-size: 1.1vw;
+  color: #765f51;
+}
+.report .gallery {
+  min-height: 0;
+}
+.report .label {
+  padding: 1.2vw 1.2vw 0.4vw;
+}
+.report .label b {
+  width: 2.95vw;
+  font-size: 1.6vw;
+}
+.report h2 {
+  font-size: 1.4vw;
+}
+.report .label small {
+  font-size: 0.86vw;
+}
+.report .metrics {
+  font-size: 0.96vw;
+  padding: 0.5vw 0 1vw;
+}
+.report:not(.sheet) .label b {
+  width: 2.55vw;
+}
+.report:not(.sheet) .label {
+  padding: 1vw 0.85vw 0.3vw;
+}
+.report:not(.sheet) h2 {
+  font-size: 1.22vw;
+}
+.report:not(.sheet) .label small {
+  font-size: 0.76vw;
+}
+.sheet .gallery {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 970px) {
+  main:not(.solo, .report) .style4 {
+    grid-column: span 2;
+    align-items: center;
+  }
+  main:not(.solo, .report) .style4 .window {
+    width: calc(50% - 5px);
+  }
+}
+@media (min-width: 971px) and (max-width: 1250px) {
+  .label {
+    gap: 6px;
+    padding: 12px;
+  }
+  .label b {
+    width: 33px;
+    border-radius: 10px;
+    font-size: 18px;
+  }
+  .label small {
+    font-size: 10px;
+  }
+  .label svg {
+    width: 14px;
+  }
+  .metrics {
+    font-size: 11px;
+    gap: 6px;
+  }
+}
+@media (max-width: 570px) {
+  .actions {
+    margin: 9px 0;
+  }
+  header {
+    gap: 8px;
+    padding: 8px 0;
+  }
+  footer {
+    padding-bottom: 8px;
+  }
+}

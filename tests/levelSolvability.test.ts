@@ -2,10 +2,9 @@ import { it, expect } from "vitest";
 import { levels } from "../src/data/levels";
 import { generate } from "../src/core/LevelGenerator";
 import { verify } from "../src/core/verify";
-import { contains, hit, target } from "../src/core/geometry";
 import { foods } from "../src/data/foods";
 it.each(levels)(
-  "$id $name has a no-tool path via real hits and conserves all IDs",
+  "$id $name has a no-tool path via rule dispatch and conserves all IDs",
   (level) => {
     const waves = generate(level),
       all = waves.flat();
@@ -16,24 +15,14 @@ it.each(levels)(
         waves.at(-1)!.filter((i) => i.foodType === 21).length,
       ).toBeGreaterThanOrEqual(3);
     for (const wave of waves) {
-      expect(wave.length).toBeLessThanOrEqual(84);
+      expect(wave.length).toBeLessThanOrEqual(66);
       const planes = new Set(wave.map((b) => b.layer));
-      expect(planes.size).toBe(
-        [3, 3, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6][level.id - 1],
-      );
+      if (!level.hell)
+        expect(planes.size).toBe(
+          [3, 5, 6, 6, 6, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10][level.id - 1],
+        );
       if (level.hell)
         expect(new Set(wave.map((b) => b.foodType)).size).toBe(22);
-      for (const b of wave) {
-        expect(Math.hypot(b.x - 180, b.y - 180)).toBeLessThan(130);
-        for (const a of wave) {
-          if (
-            a.layer === b.layer &&
-            a.id < b.id &&
-            Math.hypot(a.x - b.x, a.y - b.y) < 60
-          )
-            throw Error("overlapping slots");
-        }
-      }
       for (const t of level.menu)
         expect(wave.filter((i) => i.foodType === t).length % 3).toBe(0);
     }
@@ -66,17 +55,15 @@ it.each(levels)(
     expect(rules.cleared).toHaveLength(all.length);
   },
 );
-it("hits in paint order through a hole and rotates long food", () => {
+it("covers the full menu and keeps late waves capped", () => {
   expect(new Set(levels.slice(0, 15).flatMap((l) => l.menu)).size).toBe(
     foods.length,
   );
-  const a = generate(levels[0])[0][0],
-    b = { ...a, id: 42, foodType: 19 };
-  a.foodType = 0;
-  expect(hit([a, b], a)).toBe(a);
-  expect(hit([a, b], target(b))).toBe(b);
-  expect(contains(12, 25, 0)).toBe(true);
-  expect(
-    hit([{ ...a, foodType: 12, angle: Math.PI / 2 }], { x: a.x + 25, y: a.y }),
-  ).toBeUndefined();
+  expect([9, 10, 13, 14, 15].map((i) => levels[i - 1].waves)).toEqual([
+    [51, 48, 51],
+    [51, 48, 51],
+    [66, 66, 66],
+    [54, 54, 54, 54],
+    [60, 60, 60, 60],
+  ]);
 });

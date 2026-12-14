@@ -1,5 +1,4 @@
 import { GameRules } from "./GameRules";
-import { hit, target } from "./geometry";
 import type { Level } from "../data/levels";
 export function verify(level: Level, check?: (rules: GameRules) => void) {
   const rules = new GameRules(level);
@@ -15,15 +14,13 @@ export function verify(level: Level, check?: (rules: GameRules) => void) {
     check?.(rules);
     for (let i = 0; i < count; i++) {
       const item = rules.board[rules.board.length - 1];
-      const point = target(item);
-      const picked = hit(rules.board, point);
       const result = rules.dispatch(
-        { kind: "pick", source: "board", id: picked?.id ?? -1 },
+        { kind: "pick", source: "board", id: item.id },
         (now += interval),
       );
-      if (!result.ok || picked !== item || rules.dock.length > 6)
+      if (!result.ok || rules.dock.length > 6)
         throw Error([level.id, rules.wave, i, rules.phase].join("/"));
-      path.push({ ...point, id: item.id });
+      path.push({ id: item.id });
       peak = Math.max(peak, rules.dock.length);
       check?.(rules);
     }
